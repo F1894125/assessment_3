@@ -1,0 +1,65 @@
+{% extends "assetreview/base.html" %}
+{% load static %}
+
+
+{% block title %}
+    Review Assets
+{% endblock title %}
+
+{% block content %}
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Asset Review Panel</h2>
+            
+            <form method="get" class="d-flex">
+                {% csrf_token %}
+                <select name="filter" class="form-select me-2" onchange="this.form.submit()">
+                    <option value="all" {% if current_filter == 'all' %}selected{% endif %}>All</option>
+                    <option value="valid" {% if current_filter == 'valid' %}selected{% endif %}>Valid</option>
+                    <option value="warning" {% if current_filter == 'warning' %}selected{% endif %}>Warning</option>
+                    <option value="rejected" {% if current_filter == 'rejected' %}selected{% endif %}>Rejected</option>
+                </select>
+                <a href="{% url 'assetreview:upload_csv' %}" class="btn btn-secondary">Upload New</a>
+            </form>
+        </div>
+
+        <table class="table table-bordered bg-white shadow-sm" id="assetTable" data-filter="{{ current_filter }}">
+            <thead class="table-dark">
+                <tr>
+                    <th>Asset Code</th>
+                    <th>Day No</th>
+                    <th>Asset Type</th>
+                    <th>Filename</th>
+                    <th>Action</th>
+                    <th>Validation Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for asset in assets %}
+                    <tr class="asset-row" 
+                        data-code="{{ asset.asset_code }}" 
+                        data-day="{{ asset.day_no }}" 
+                        data-type="{{ asset.asset_type }}" 
+                        data-file="{{ asset.filename }}">
+                        
+                        <td>{{ asset.asset_code }}</td>
+                        <td>{{ asset.day_no }}</td>
+                        <td>{{ asset.asset_type }}</td>
+                        <td>{{ asset.filename }}</td>
+                        <td>
+                            <button class="btn btn-sm btn-info validate-btn">Validate via AJAX</button>
+                        </td>
+                        <td class="result-cell text-muted">Pending</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">No data available. Please upload a CSV.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{% static 'assetreview/preview.js' %}"></script>
+{% endblock content %}
