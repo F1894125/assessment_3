@@ -1,0 +1,26 @@
+Reconciliation Report
+============================================================
+
+Total manifest rows: 5
+Valid rows: 4
+Invalid rows: 1
+Duplicate asset codes: 1
+Conflicting filenames: 1
+Missing files: 0
+Orphan files: 3
+Warnings (day > 30): 0
+
+
+Invalid entries:
+============================================================
+- Invalid asset_code 'BAD3' at line 5
+
+Duplicate asset codes and their filenames:
+============================================================
+- A-002: profile_copy.png, profile.png
+
+Orphan files in assets directory:
+============================================================
+- ajax.js
+- dummy.png
+- extra.css
